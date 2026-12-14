@@ -15,15 +15,11 @@ import {
 } from "@/lib/i18n";
 import {
   DEFAULT_FORM,
-  type AssetList,
-  type AssetOption,
   type Clip,
   type Job,
   type JobForm,
   type Preset,
 } from "@/lib/types";
-
-const EMPTY_ASSETS: AssetList = { watermark: [], outro: [] };
 
 function assetUrl(value: string) {
   return `/api/assets/file?path=${encodeURIComponent(value)}`;
@@ -200,7 +196,6 @@ export default function Home() {
   const [custom, setCustom] = useState<CustomPreset[]>([]);
   const [presetName, setPresetName] = useState("");
   const [activeCustomId, setActiveCustomId] = useState<string | null>(null);
-  const [assets, setAssets] = useState<AssetList>(EMPTY_ASSETS);
   const logRef = useRef<HTMLPreElement>(null);
 
   useEffect(() => {
@@ -246,11 +241,6 @@ export default function Home() {
     api<{ presets: Preset[] }>("/api/presets")
       .then((data) => {
         if (alive) setPresets(data.presets);
-      })
-      .catch(() => undefined);
-    api<AssetList>("/api/assets")
-      .then((data) => {
-        if (alive) setAssets(data);
       })
       .catch(() => undefined);
     api<{ ok: boolean }>("/api/health")
@@ -1054,42 +1044,7 @@ export default function Home() {
                 <small>{t.brandingSubtitle}</small>
               </div>
               <div className="grid">
-                <Field
-                  label={t.watermarkImage}
-                  hint={t.watermarkHint}
-                >
-                  {assets.watermark.length > 0 ? (
-                    <div className="asset-grid">
-                      {assets.watermark.map((asset) => (
-                        <button
-                          key={asset.value}
-                          type="button"
-                          className={`asset-card ${
-                            form.watermark === asset.value ? "active" : ""
-                          }`}
-                          onClick={() =>
-                            update(
-                              "watermark",
-                              form.watermark === asset.value ? "" : asset.value,
-                            )
-                          }
-                          title={asset.value}
-                        >
-                          <Image
-                            className="asset-thumb"
-                            src={assetUrl(asset.value)}
-                            alt={t.watermarkAlt(asset.name)}
-                            width={160}
-                            height={160}
-                            unoptimized
-                          />
-                          <span>{asset.name.replace(/\.[^.]+$/, "")}</span>
-                        </button>
-                      ))}
-                    </div>
-                  ) : (
-                    <p className="hint">{t.noImages}</p>
-                  )}
+                <Field label={t.watermarkImage} hint={t.watermarkHint}>
                   <input
                     value={form.watermark}
                     onChange={(event) =>
@@ -1148,44 +1103,7 @@ export default function Home() {
                     }
                   />
                 </Field>
-                <Field
-                  label={t.outroVideo}
-                  hint={t.outroHint}
-                >
-                  {assets.outro.length > 0 ? (
-                    <div className="asset-grid">
-                      {assets.outro.map((asset) => (
-                        <button
-                          key={asset.value}
-                          type="button"
-                          className={`asset-card ${
-                            form.outro === asset.value ? "active" : ""
-                          }`}
-                          onClick={() =>
-                            update(
-                              "outro",
-                              form.outro === asset.value ? "" : asset.value,
-                            )
-                          }
-                          title={asset.value}
-                        >
-                          <video
-                            className="asset-thumb"
-                            src={`${assetUrl(asset.value)}#t=0.5`}
-                            muted
-                            playsInline
-                            preload="metadata"
-                          />
-                          <span>
-                            {asset.name}
-                            {asset.size_mb ? ` · ${asset.size_mb} MB` : ""}
-                          </span>
-                        </button>
-                      ))}
-                    </div>
-                  ) : (
-                    <p className="hint">{t.noVideos}</p>
-                  )}
+                <Field label={t.outroVideo} hint={t.outroHint}>
                   <input
                     value={form.outro}
                     onChange={(event) => update("outro", event.target.value)}
