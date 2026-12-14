@@ -275,7 +275,6 @@ export default function Home() {
   };
 
   const hideAsset = async (kind: AssetKind, value: string) => {
-    if (!window.confirm(t.confirmHideAsset(value))) return;
     setAssetBusy(true);
     setError(null);
     try {

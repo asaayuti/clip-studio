@@ -119,7 +119,6 @@ export type Dict = {
   watermarkHint: string;
   addAsset: string;
   removeAssetAria: (name: string) => string;
-  confirmHideAsset: (name: string) => string;
   restoreHidden: (count: number) => string;
   watermarkAlt: (name: string) => string;
   noImages: string;
@@ -319,8 +318,6 @@ const en: Dict = {
   watermarkHint: "click to select, + to add a file, × to remove; empty means none",
   addAsset: "Add",
   removeAssetAria: (name) => `Hide ${name}`,
-  confirmHideAsset: (name) =>
-    `Hide ${name} from the gallery? The file stays in assets/.`,
   restoreHidden: (count) => `Restore ${count} hidden`,
   watermarkAlt: (name) => `Watermark ${name}`,
   noImages: "No image files in assets/ yet.",
@@ -521,8 +518,6 @@ const id: Dict = {
   watermarkHint: "klik untuk memilih, + untuk menambah file, × untuk menghapus",
   addAsset: "Tambah",
   removeAssetAria: (name) => `Sembunyikan ${name}`,
-  confirmHideAsset: (name) =>
-    `Sembunyikan ${name} dari galeri? File tetap ada di assets/.`,
   restoreHidden: (count) => `Kembalikan ${count} aset`,
   watermarkAlt: (name) => `Watermark ${name}`,
   noImages: "Belum ada berkas gambar di assets/.",
