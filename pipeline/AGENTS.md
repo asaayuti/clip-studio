@@ -16,7 +16,7 @@ clip-studio/
   `../.venv/bin/python`.
 - From the repo root, run `.venv/bin/python pipeline/highlights.py ...` and refer
   to assets as `pipeline/assets/...`.
-- Backend: `.venv/bin/uvicorn backend.app:app --host 127.0.0.1 --port 8765`.
+- Backend: `.venv/bin/python -m uvicorn backend.app:app --host 127.0.0.1 --port 8765`.
   It runs the pipeline with cwd `pipeline/` and still writes output to
   `clips/web/`.
 

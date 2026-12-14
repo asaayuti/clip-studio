@@ -7,7 +7,7 @@ Dashboard lokal untuk tuning dan menjalankan pipeline `highlights.py`.
 ```bash
 # dari root repo
 uv pip install --python .venv/bin/python -r pipeline/requirements-web.txt
-.venv/bin/uvicorn backend.app:app --host 127.0.0.1 --port 8765
+.venv/bin/python -m uvicorn backend.app:app --host 127.0.0.1 --port 8765
 ```
 
 ```bash
