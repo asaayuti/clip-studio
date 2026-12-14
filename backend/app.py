@@ -105,7 +105,7 @@ class JobRequest(BaseModel):
     thumbnail_text: str | None = None
     post_auto: bool = True
     post_caption: str | None = None
-    hashtags: str = "#GTAVI #gaming"
+    hashtags: str | None = None
 
     chat: str | None = None
     filter_cutscene: bool = False
@@ -166,13 +166,10 @@ PRESETS = [
             "caption_nsp": 0.8,
             "caption_pos": "seam",
             "caption_box": False,
-            "watermark": None,
             "watermark_width": 22,
             "watermark_margin": 3,
-            "outro": None,
             "thumbnail_style": "impact",
             "post_auto": True,
-            "hashtags": "#GTAVI #gaming",
         },
     },
     {
@@ -195,10 +192,8 @@ PRESETS = [
             "caption_nsp": 0.8,
             "caption_pos": "seam",
             "caption_box": False,
-            "watermark": None,
             "watermark_width": 14,
             "post_auto": True,
-            "hashtags": "#KOFLegend #KingOfFighters #fightinggames",
         },
     },
 ]

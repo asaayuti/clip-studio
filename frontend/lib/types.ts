@@ -213,8 +213,8 @@ export const DEFAULT_FORM: JobForm = {
   thumbnail_style: "impact",
   thumbnail_text: "",
   post_auto: true,
-  post_caption: "Potongan momen terbaik",
-  hashtags: "#GTAVI #gaming",
+  post_caption: "",
+  hashtags: "",
 
   chat: "",
   filter_cutscene: false,
