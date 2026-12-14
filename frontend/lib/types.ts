@@ -153,7 +153,7 @@ export type AssetList = {
 
 export const DEFAULT_FORM: JobForm = {
   source: "",
-  preset: "gta6",
+  preset: "gameplay",
   top: 5,
   min_len: 20,
   max_len: 60,

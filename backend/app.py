@@ -41,7 +41,7 @@ SAFE_RANGE = re.compile(r"^[\d.,:\-\s]+$")
 
 class JobRequest(BaseModel):
     source: str = Field(min_length=1)
-    preset: str = "gta6"
+    preset: str = "gameplay"
 
     top: int = Field(default=5, ge=1, le=50)
     min_len: float = Field(default=20, ge=5, le=600)
@@ -148,9 +148,9 @@ class JobRequest(BaseModel):
 
 PRESETS = [
     {
-        "key": "gta6",
-        "name": "GTA VI layout",
-        "description": "Split 9:16, facecam kanan bawah, caption seam.",
+        "key": "gameplay",
+        "name": "Gameplay split",
+        "description": "Split 9:16, facecam bottom right, captions on the seam.",
         "defaults": {
             "top": 5,
             "min_len": 20,
@@ -176,9 +176,9 @@ PRESETS = [
         },
     },
     {
-        "key": "kof",
-        "name": "KOF layout",
-        "description": "Full-screen fighting game, facecam kanan bawah, caption semua dialog.",
+        "key": "fighting",
+        "name": "Fullscreen fighting",
+        "description": "Fullscreen fighting game, facecam bottom right, captions for all dialogue.",
         "defaults": {
             "top": 5,
             "min_len": 30,
