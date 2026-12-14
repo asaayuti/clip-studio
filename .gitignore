@@ -20,3 +20,12 @@ pipeline/docs/motionklip-audit.md
 # aset kampanye pribadi (branding pihak lain / lisensi tidak jelas)
 pipeline/assets/motionklip-*.png
 pipeline/assets/template-3s.mp4
+
+# aset yang diunggah lewat dashboard (jangan ikut repo)
+pipeline/assets/*.png
+pipeline/assets/*.jpg
+pipeline/assets/*.jpeg
+pipeline/assets/*.webp
+pipeline/assets/*.mp4
+pipeline/assets/*.mov
+pipeline/assets/*.webm
