@@ -117,6 +117,8 @@ export type Dict = {
   brandingSubtitle: string;
   watermarkImage: string;
   watermarkHint: string;
+  watermarkAlt: (name: string) => string;
+  noImages: string;
   watermarkPosition: string;
   posTopRight: string;
   posTopLeft: string;
@@ -127,6 +129,7 @@ export type Dict = {
   watermarkCover: string;
   outroVideo: string;
   outroHint: string;
+  noVideos: string;
   postCaption: string;
   hashtag: string;
   poster: string;
@@ -309,7 +312,9 @@ const en: Dict = {
   brandingSection: "Branding & output",
   brandingSubtitle: "watermark, outro, post caption",
   watermarkImage: "Watermark (image)",
-  watermarkHint: "path to an image, relative to assets/; leave empty for no watermark",
+  watermarkHint: "click an image to select; leave empty for no watermark",
+  watermarkAlt: (name) => `Watermark ${name}`,
+  noImages: "No image files in assets/ yet.",
   watermarkPosition: "Watermark position",
   posTopRight: "top right",
   posTopLeft: "top left",
@@ -319,7 +324,8 @@ const en: Dict = {
   watermarkMargin: "Watermark margin (%)",
   watermarkCover: "Watermark cover",
   outroVideo: "Outro (video)",
-  outroHint: "path to a video, relative to assets/; leave empty for no outro",
+  outroHint: "click a video to select; leave empty for no outro",
+  noVideos: "No video files in assets/ yet.",
   postCaption: "Post caption",
   hashtag: "Hashtag",
   poster: "Poster",
@@ -503,7 +509,9 @@ const id: Dict = {
   brandingSection: "Branding & output",
   brandingSubtitle: "watermark, outro, caption posting",
   watermarkImage: "Watermark (gambar)",
-  watermarkHint: "path gambar relatif ke assets/; kosongkan untuk tanpa watermark",
+  watermarkHint: "klik gambar untuk memilih; kosongkan untuk tanpa watermark",
+  watermarkAlt: (name) => `Watermark ${name}`,
+  noImages: "Belum ada berkas gambar di assets/.",
   watermarkPosition: "Posisi watermark",
   posTopRight: "kanan atas",
   posTopLeft: "kiri atas",
@@ -513,7 +521,8 @@ const id: Dict = {
   watermarkMargin: "Margin watermark (%)",
   watermarkCover: "Cover watermark",
   outroVideo: "Outro (video)",
-  outroHint: "path video relatif ke assets/; kosongkan untuk tanpa outro",
+  outroHint: "klik video untuk memilih; kosongkan untuk tanpa outro",
+  noVideos: "Belum ada berkas video di assets/.",
   postCaption: "Post caption",
   hashtag: "Hashtag",
   poster: "Poster",
