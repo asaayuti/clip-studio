@@ -1,0 +1,16 @@
+# Dependensi opsional clip-studio.
+# Pasang setelah dependensi dasar (numpy, faster-whisper, pillow).
+#
+#   uv pip install --python .venv/bin/python --no-deps -r requirements-optional.txt
+#
+# --no-deps mencegah rapidocr menarik opencv-python penuh yang bisa menimpa
+# opencv-python-headless untuk YuNet. onnxruntime tetap dipasang eksplisit.
+# Install onnxruntime dengan dependensinya lebih dulu bila venv baru:
+#   uv pip install --python .venv/bin/python onnxruntime
+
+opencv-python-headless==4.14.0.94
+onnxruntime==1.32.0
+rapidocr-onnxruntime==1.4.4
+pyclipper==1.4.0
+shapely==2.2.0
+six==1.17.0

@@ -1,0 +1,61 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Anton,78,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,6,2,5,43,43,0,1
+Style: Hook,Anton,60,&H0000D7FF,&H0000D7FF,&H00000000,&H80000000,-1,0,0,0,100,100,1,0,1,6,2,5,0,0,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:02.20,Hook,,0,0,0,,{\fad(120,120)\pos(360,170)}MOMEN GILA
+Dialogue: 0,0:00:00.00,0:00:00.38,Cap,,0,0,0,,{\fad(40,40)\pos(360,768)}{\c&H002EE6FF&}OKE{\c&H00FFFFFF&} GUYS,
+Dialogue: 0,0:00:00.38,0:00:00.94,Cap,,0,0,0,,{\fad(40,40)\pos(360,768)}OKE {\c&H002EE6FF&}GUYS,{\c&H00FFFFFF&}
+Dialogue: 0,0:00:01.12,0:00:01.38,Cap,,0,0,0,,{\fad(40,40)\pos(360,768)}{\c&H002EE6FF&}BALIK{\c&H00FFFFFF&} LAGI
+Dialogue: 0,0:00:01.38,0:00:01.60,Cap,,0,0,0,,{\fad(40,40)\pos(360,768)}BALIK {\c&H002EE6FF&}LAGI{\c&H00FFFFFF&}
+Dialogue: 0,0:00:01.60,0:00:01.72,Cap,,0,0,0,,{\fad(40,40)\pos(360,768)}{\c&H002EE6FF&}DI{\c&H00FFFFFF&} STREAM
+Dialogue: 0,0:00:01.70,0:00:01.90,Cap,,0,0,0,,{\fad(40,40)\pos(360,768)}DI {\c&H002EE6FF&}STREAM{\c&H00FFFFFF&}
+Dialogue: 0,0:00:01.90,0:00:02.08,Cap,,0,0,0,,{\fad(40,40)\pos(360,768)}{\c&H002EE6FF&}HARI{\c&H00FFFFFF&} INI.
+Dialogue: 0,0:00:02.08,0:00:02.52,Cap,,0,0,0,,{\fad(40,40)\pos(360,768)}HARI {\c&H002EE6FF&}INI.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:02.54,0:00:02.88,Cap,,0,0,0,,{\fad(40,40)\pos(360,768)}{\c&H002EE6FF&}TADI{\c&H00FFFFFF&} GUA
+Dialogue: 0,0:00:02.88,0:00:03.06,Cap,,0,0,0,,{\fad(40,40)\pos(360,768)}TADI {\c&H002EE6FF&}GUA{\c&H00FFFFFF&}
+Dialogue: 0,0:00:03.06,0:00:03.26,Cap,,0,0,0,,{\fad(40,40)\pos(360,768)}{\c&H002EE6FF&}KENA{\c&H00FFFFFF&}
+Dialogue: 0,0:00:03.26,0:00:03.52,Cap,,0,0,0,,{\fad(40,40)\pos(360,768)}{\c&H002EE6FF&}SERANGAN{\c&H00FFFFFF&}
+Dialogue: 0,0:00:03.52,0:00:03.70,Cap,,0,0,0,,{\fad(40,40)\pos(360,768)}{\c&H002EE6FF&}DARI{\c&H00FFFFFF&}
+Dialogue: 0,0:00:03.70,0:00:04.30,Cap,,0,0,0,,{\fad(40,40)\pos(360,768)}{\c&H002EE6FF&}BELAKANG,{\c&H00FFFFFF&}
+Dialogue: 0,0:00:04.46,0:00:04.72,Cap,,0,0,0,,{\fad(40,40)\pos(360,768)}{\c&H002EE6FF&}SIAL{\c&H00FFFFFF&} BANGET.
+Dialogue: 0,0:00:04.72,0:00:05.16,Cap,,0,0,0,,{\fad(40,40)\pos(360,768)}SIAL {\c&H002EE6FF&}BANGET.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:05.18,0:00:05.54,Cap,,0,0,0,,{\fad(40,40)\pos(360,768)}{\c&H002EE6FF&}TAPI{\c&H00FFFFFF&} LIHAT
+Dialogue: 0,0:00:05.54,0:00:05.76,Cap,,0,0,0,,{\fad(40,40)\pos(360,768)}TAPI {\c&H002EE6FF&}LIHAT{\c&H00FFFFFF&}
+Dialogue: 0,0:00:05.76,0:00:06.16,Cap,,0,0,0,,{\fad(40,40)\pos(360,768)}{\c&H002EE6FF&}NIH,{\c&H00FFFFFF&}
+Dialogue: 0,0:00:06.40,0:00:06.54,Cap,,0,0,0,,{\fad(40,40)\pos(360,768)}{\c&H002EE6FF&}GUA{\c&H00FFFFFF&} COUNTER
+Dialogue: 0,0:00:06.54,0:00:06.78,Cap,,0,0,0,,{\fad(40,40)\pos(360,768)}GUA {\c&H002EE6FF&}COUNTER{\c&H00FFFFFF&}
+Dialogue: 0,0:00:06.78,0:00:07.02,Cap,,0,0,0,,{\fad(40,40)\pos(360,768)}{\c&H002EE6FF&}PAKAI{\c&H00FFFFFF&}
+Dialogue: 0,0:00:07.02,0:00:07.76,Cap,,0,0,0,,{\fad(40,40)\pos(360,768)}{\c&H002EE6FF&}ULTIMATE,{\c&H00FFFFFF&}
+Dialogue: 0,0:00:07.98,0:00:08.32,Cap,,0,0,0,,{\fad(40,40)\pos(360,768)}{\c&H002EE6FF&}LANGSUNG{\c&H00FFFFFF&}
+Dialogue: 0,0:00:08.32,0:00:08.60,Cap,,0,0,0,,{\fad(40,40)\pos(360,768)}{\c&H002EE6FF&}HANCUR{\c&H00FFFFFF&}
+Dialogue: 0,0:00:08.60,0:00:09.20,Cap,,0,0,0,,{\fad(40,40)\pos(360,768)}{\c&H002EE6FF&}SEMUANYA.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:09.22,0:00:09.46,Cap,,0,0,0,,{\fad(40,40)\pos(360,768)}{\c&H002EE6FF&}INI{\c&H00FFFFFF&} MOMEN
+Dialogue: 0,0:00:09.46,0:00:09.72,Cap,,0,0,0,,{\fad(40,40)\pos(360,768)}INI {\c&H002EE6FF&}MOMEN{\c&H00FFFFFF&}
+Dialogue: 0,0:00:09.72,0:00:09.90,Cap,,0,0,0,,{\fad(40,40)\pos(360,768)}{\c&H002EE6FF&}PALING{\c&H00FFFFFF&} GILA
+Dialogue: 0,0:00:09.90,0:00:10.06,Cap,,0,0,0,,{\fad(40,40)\pos(360,768)}PALING {\c&H002EE6FF&}GILA{\c&H00FFFFFF&}
+Dialogue: 0,0:00:10.06,0:00:10.30,Cap,,0,0,0,,{\fad(40,40)\pos(360,768)}{\c&H002EE6FF&}MINGGU{\c&H00FFFFFF&} INI,
+Dialogue: 0,0:00:10.30,0:00:10.74,Cap,,0,0,0,,{\fad(40,40)\pos(360,768)}MINGGU {\c&H002EE6FF&}INI,{\c&H00FFFFFF&}
+Dialogue: 0,0:00:11.00,0:00:11.22,Cap,,0,0,0,,{\fad(40,40)\pos(360,768)}{\c&H002EE6FF&}KALIAN{\c&H00FFFFFF&} HARUS
+Dialogue: 0,0:00:11.22,0:00:11.46,Cap,,0,0,0,,{\fad(40,40)\pos(360,768)}KALIAN {\c&H002EE6FF&}HARUS{\c&H00FFFFFF&}
+Dialogue: 0,0:00:11.46,0:00:11.66,Cap,,0,0,0,,{\fad(40,40)\pos(360,768)}{\c&H002EE6FF&}LIHAT{\c&H00FFFFFF&}
+Dialogue: 0,0:00:11.66,0:00:12.18,Cap,,0,0,0,,{\fad(40,40)\pos(360,768)}{\c&H002EE6FF&}SENDIRI.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:12.20,0:00:12.58,Cap,,0,0,0,,{\fad(40,40)\pos(360,768)}{\c&H002EE6FF&}SETELAH{\c&H00FFFFFF&} ITU
+Dialogue: 0,0:00:12.58,0:00:12.74,Cap,,0,0,0,,{\fad(40,40)\pos(360,768)}SETELAH {\c&H002EE6FF&}ITU{\c&H00FFFFFF&}
+Dialogue: 0,0:00:12.74,0:00:12.90,Cap,,0,0,0,,{\fad(40,40)\pos(360,768)}{\c&H002EE6FF&}GUA{\c&H00FFFFFF&} PUS
+Dialogue: 0,0:00:12.90,0:00:13.06,Cap,,0,0,0,,{\fad(40,40)\pos(360,768)}GUA {\c&H002EE6FF&}PUS{\c&H00FFFFFF&}
+Dialogue: 0,0:00:13.06,0:00:13.26,Cap,,0,0,0,,{\fad(40,40)\pos(360,768)}{\c&H002EE6FF&}TOWER{\c&H00FFFFFF&}
+Dialogue: 0,0:00:13.26,0:00:13.96,Cap,,0,0,0,,{\fad(40,40)\pos(360,768)}{\c&H002EE6FF&}SENDIRIAN,{\c&H00FFFFFF&}
+Dialogue: 0,0:00:14.24,0:00:14.40,Cap,,0,0,0,,{\fad(40,40)\pos(360,768)}{\c&H002EE6FF&}GANTI{\c&H00FFFFFF&} MUSUH
+Dialogue: 0,0:00:14.40,0:00:14.72,Cap,,0,0,0,,{\fad(40,40)\pos(360,768)}GANTI {\c&H002EE6FF&}MUSUH{\c&H00FFFFFF&}
+Dialogue: 0,0:00:14.72,0:00:14.88,Cap,,0,0,0,,{\fad(40,40)\pos(360,768)}{\c&H002EE6FF&}PANIC{\c&H00FFFFFF&} TOTAL.
+Dialogue: 0,0:00:14.88,0:00:15.32,Cap,,0,0,0,,{\fad(40,40)\pos(360,768)}PANIC {\c&H002EE6FF&}TOTAL.{\c&H00FFFFFF&}

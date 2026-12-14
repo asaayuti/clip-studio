@@ -1,0 +1,11 @@
+# Dependensi inti clip-studio (Python 3.12).
+#
+# ffmpeg/ffprobe tetap binary sistem:
+#   sudo apt install ffmpeg
+#
+# Dependensi opsional (YuNet/OCR) ada di requirements-optional.txt.
+
+numpy==2.5.5
+pillow==13.0.0
+faster-whisper==1.2.1
+yt-dlp==2026.11.23

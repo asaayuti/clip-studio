@@ -1,0 +1,3 @@
+# Dependensi web lokal clip-studio (Python).
+fastapi==0.165.0
+uvicorn[standard]==0.55.0

@@ -1,0 +1,22 @@
+.venv/
+clips/
+samples/
+output/
+__pycache__/
+*.pyc
+.ruff_cache/
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+web-data/
+frontend/tsconfig.tsbuildinfo
+pipeline/docs/discord-feed.log
+pipeline/scripts/.ntfy-topic
+pipeline/bench/out/
+pipeline/AGENTS.local.md
+.opencode/commands/clip.md
+pipeline/docs/motionklip-audit.md
+
+# aset kampanye pribadi (branding pihak lain / lisensi tidak jelas)
+pipeline/assets/motionklip-*.png
+pipeline/assets/template-3s.mp4

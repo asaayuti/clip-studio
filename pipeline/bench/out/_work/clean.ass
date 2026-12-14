@@ -1,0 +1,60 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter,50,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,3,0,2,43,43,230,1
+Style: Hook,Anton,39,&H0000D7FF,&H0000D7FF,&H00000000,&H80000000,-1,0,0,0,100,100,1,0,1,6,2,5,0,0,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.38,Cap,,0,0,0,,{\fad(40,40)}{\c&H0033E1FF&}Oke{\c&H00FFFFFF&} guys,
+Dialogue: 0,0:00:00.38,0:00:00.94,Cap,,0,0,0,,{\fad(40,40)}Oke {\c&H0033E1FF&}guys,{\c&H00FFFFFF&}
+Dialogue: 0,0:00:01.12,0:00:01.38,Cap,,0,0,0,,{\fad(40,40)}{\c&H0033E1FF&}balik{\c&H00FFFFFF&} lagi di
+Dialogue: 0,0:00:01.38,0:00:01.60,Cap,,0,0,0,,{\fad(40,40)}balik {\c&H0033E1FF&}lagi{\c&H00FFFFFF&} di
+Dialogue: 0,0:00:01.60,0:00:01.72,Cap,,0,0,0,,{\fad(40,40)}balik lagi {\c&H0033E1FF&}di{\c&H00FFFFFF&}
+Dialogue: 0,0:00:01.70,0:00:01.90,Cap,,0,0,0,,{\fad(40,40)}{\c&H0033E1FF&}stream{\c&H00FFFFFF&} hari ini.
+Dialogue: 0,0:00:01.90,0:00:02.08,Cap,,0,0,0,,{\fad(40,40)}stream {\c&H0033E1FF&}hari{\c&H00FFFFFF&} ini.
+Dialogue: 0,0:00:02.08,0:00:02.52,Cap,,0,0,0,,{\fad(40,40)}stream hari {\c&H0033E1FF&}ini.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:02.54,0:00:02.88,Cap,,0,0,0,,{\fad(40,40)}{\c&H0033E1FF&}Tadi{\c&H00FFFFFF&} gua kena
+Dialogue: 0,0:00:02.88,0:00:03.06,Cap,,0,0,0,,{\fad(40,40)}Tadi {\c&H0033E1FF&}gua{\c&H00FFFFFF&} kena
+Dialogue: 0,0:00:03.06,0:00:03.26,Cap,,0,0,0,,{\fad(40,40)}Tadi gua {\c&H0033E1FF&}kena{\c&H00FFFFFF&}
+Dialogue: 0,0:00:03.26,0:00:03.52,Cap,,0,0,0,,{\fad(40,40)}{\c&H0033E1FF&}serangan{\c&H00FFFFFF&} dari
+Dialogue: 0,0:00:03.52,0:00:03.70,Cap,,0,0,0,,{\fad(40,40)}serangan {\c&H0033E1FF&}dari{\c&H00FFFFFF&}
+Dialogue: 0,0:00:03.70,0:00:04.30,Cap,,0,0,0,,{\fad(40,40)}{\c&H0033E1FF&}belakang,{\c&H00FFFFFF&}
+Dialogue: 0,0:00:04.46,0:00:04.72,Cap,,0,0,0,,{\fad(40,40)}{\c&H0033E1FF&}sial{\c&H00FFFFFF&} banget.
+Dialogue: 0,0:00:04.72,0:00:05.16,Cap,,0,0,0,,{\fad(40,40)}sial {\c&H0033E1FF&}banget.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:05.18,0:00:05.54,Cap,,0,0,0,,{\fad(40,40)}{\c&H0033E1FF&}Tapi{\c&H00FFFFFF&} lihat nih,
+Dialogue: 0,0:00:05.54,0:00:05.76,Cap,,0,0,0,,{\fad(40,40)}Tapi {\c&H0033E1FF&}lihat{\c&H00FFFFFF&} nih,
+Dialogue: 0,0:00:05.76,0:00:06.16,Cap,,0,0,0,,{\fad(40,40)}Tapi lihat {\c&H0033E1FF&}nih,{\c&H00FFFFFF&}
+Dialogue: 0,0:00:06.40,0:00:06.54,Cap,,0,0,0,,{\fad(40,40)}{\c&H0033E1FF&}gua{\c&H00FFFFFF&} counter pakai
+Dialogue: 0,0:00:06.54,0:00:06.78,Cap,,0,0,0,,{\fad(40,40)}gua {\c&H0033E1FF&}counter{\c&H00FFFFFF&} pakai
+Dialogue: 0,0:00:06.78,0:00:07.02,Cap,,0,0,0,,{\fad(40,40)}gua counter {\c&H0033E1FF&}pakai{\c&H00FFFFFF&}
+Dialogue: 0,0:00:07.02,0:00:07.76,Cap,,0,0,0,,{\fad(40,40)}{\c&H0033E1FF&}ultimate,{\c&H00FFFFFF&}
+Dialogue: 0,0:00:07.98,0:00:08.32,Cap,,0,0,0,,{\fad(40,40)}{\c&H0033E1FF&}langsung{\c&H00FFFFFF&} hancur
+Dialogue: 0,0:00:08.32,0:00:08.60,Cap,,0,0,0,,{\fad(40,40)}langsung {\c&H0033E1FF&}hancur{\c&H00FFFFFF&}
+Dialogue: 0,0:00:08.60,0:00:09.20,Cap,,0,0,0,,{\fad(40,40)}{\c&H0033E1FF&}semuanya.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:09.22,0:00:09.46,Cap,,0,0,0,,{\fad(40,40)}{\c&H0033E1FF&}Ini{\c&H00FFFFFF&} momen paling
+Dialogue: 0,0:00:09.46,0:00:09.72,Cap,,0,0,0,,{\fad(40,40)}Ini {\c&H0033E1FF&}momen{\c&H00FFFFFF&} paling
+Dialogue: 0,0:00:09.72,0:00:09.90,Cap,,0,0,0,,{\fad(40,40)}Ini momen {\c&H0033E1FF&}paling{\c&H00FFFFFF&}
+Dialogue: 0,0:00:09.90,0:00:10.06,Cap,,0,0,0,,{\fad(40,40)}{\c&H0033E1FF&}gila{\c&H00FFFFFF&} minggu ini,
+Dialogue: 0,0:00:10.06,0:00:10.30,Cap,,0,0,0,,{\fad(40,40)}gila {\c&H0033E1FF&}minggu{\c&H00FFFFFF&} ini,
+Dialogue: 0,0:00:10.30,0:00:10.74,Cap,,0,0,0,,{\fad(40,40)}gila minggu {\c&H0033E1FF&}ini,{\c&H00FFFFFF&}
+Dialogue: 0,0:00:11.00,0:00:11.22,Cap,,0,0,0,,{\fad(40,40)}{\c&H0033E1FF&}kalian{\c&H00FFFFFF&} harus lihat
+Dialogue: 0,0:00:11.22,0:00:11.46,Cap,,0,0,0,,{\fad(40,40)}kalian {\c&H0033E1FF&}harus{\c&H00FFFFFF&} lihat
+Dialogue: 0,0:00:11.46,0:00:11.66,Cap,,0,0,0,,{\fad(40,40)}kalian harus {\c&H0033E1FF&}lihat{\c&H00FFFFFF&}
+Dialogue: 0,0:00:11.66,0:00:12.18,Cap,,0,0,0,,{\fad(40,40)}{\c&H0033E1FF&}sendiri.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:12.20,0:00:12.58,Cap,,0,0,0,,{\fad(40,40)}{\c&H0033E1FF&}Setelah{\c&H00FFFFFF&} itu gua
+Dialogue: 0,0:00:12.58,0:00:12.74,Cap,,0,0,0,,{\fad(40,40)}Setelah {\c&H0033E1FF&}itu{\c&H00FFFFFF&} gua
+Dialogue: 0,0:00:12.74,0:00:12.90,Cap,,0,0,0,,{\fad(40,40)}Setelah itu {\c&H0033E1FF&}gua{\c&H00FFFFFF&}
+Dialogue: 0,0:00:12.90,0:00:13.06,Cap,,0,0,0,,{\fad(40,40)}{\c&H0033E1FF&}pus{\c&H00FFFFFF&} tower
+Dialogue: 0,0:00:13.06,0:00:13.26,Cap,,0,0,0,,{\fad(40,40)}pus {\c&H0033E1FF&}tower{\c&H00FFFFFF&}
+Dialogue: 0,0:00:13.26,0:00:13.96,Cap,,0,0,0,,{\fad(40,40)}{\c&H0033E1FF&}sendirian,{\c&H00FFFFFF&}
+Dialogue: 0,0:00:14.24,0:00:14.40,Cap,,0,0,0,,{\fad(40,40)}{\c&H0033E1FF&}ganti{\c&H00FFFFFF&} musuh panic
+Dialogue: 0,0:00:14.40,0:00:14.72,Cap,,0,0,0,,{\fad(40,40)}ganti {\c&H0033E1FF&}musuh{\c&H00FFFFFF&} panic
+Dialogue: 0,0:00:14.72,0:00:14.88,Cap,,0,0,0,,{\fad(40,40)}ganti musuh {\c&H0033E1FF&}panic{\c&H00FFFFFF&}
+Dialogue: 0,0:00:14.88,0:00:15.32,Cap,,0,0,0,,{\fad(40,40)}{\c&H0033E1FF&}total.{\c&H00FFFFFF&}

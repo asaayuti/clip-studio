@@ -1,0 +1,19 @@
+line-length = 88
+
+# Satu sumber kebenaran untuk lint Python: CI menjalankan `ruff check .` dan
+# `ruff format --check .` dari root repo, jadi konfigurasi harus ada di sini.
+exclude = [
+  ".git",
+  ".venv",
+  ".ruff_cache",
+  "__pycache__",
+  # hasil benchmark ditulis ulang tiap run, bukan kode sumber
+  "pipeline/bench/out",
+  "bench/out",
+  "studio",
+  # skill vendored (clipify) punya gaya kode sendiri, tidak ikut gate proyek
+  ".opencode",
+  "frontend/node_modules",
+  "frontend/.next",
+  "frontend/out",
+]
