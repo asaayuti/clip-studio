@@ -865,17 +865,18 @@ def _safe_asset_name(kind: str, name: str) -> str:
     return safe
 
 
-def _unique_asset_path(name: str) -> Path:
-    """Hindari menimpa file lama: tambah -2, -3, ... sebelum ekstensi."""
-    target = ASSET_DIR / name
-    if not target.exists():
+def _store_asset_file(target: Path, body: bytes) -> Path:
+    """Simpan isi aset ke satu file per nama — tidak pernah membuat salinan.
+
+    - File belum ada: ditulis.
+    - File sudah ada dengan isi identik: dipakai apa adanya, tanpa salinan baru.
+    - File sudah ada dengan isi berbeda: diperbarui di tempat.
+    """
+    target.parent.mkdir(parents=True, exist_ok=True)
+    if target.exists() and target.read_bytes() == body:
         return target
-    stem, suffix = Path(name).stem, Path(name).suffix
-    for index in range(2, 1000):
-        candidate = ASSET_DIR / f"{stem}-{index}{suffix}"
-        if not candidate.exists():
-            return candidate
-    raise HTTPException(status_code=409, detail="terlalu banyak file dengan nama sama")
+    target.write_bytes(body)
+    return target
 
 
 @app.post("/api/assets")
@@ -891,12 +892,12 @@ async def upload_asset(kind: str, name: str, request: Request) -> dict:
             status_code=413, detail=f"file terlalu besar (maks {limit} MB)"
         )
     ASSET_DIR.mkdir(parents=True, exist_ok=True)
-    target = _unique_asset_path(safe)
+    target = ASSET_DIR / safe
     try:
-        target.relative_to(ASSET_DIR.resolve())
+        target.resolve().relative_to(ASSET_DIR.resolve())
     except ValueError as exc:
         raise HTTPException(status_code=400, detail="path tidak valid") from exc
-    target.write_bytes(body)
+    _store_asset_file(target, body)
     value = f"{ASSET_DIR.name}/{target.name}"
     size_mb = round(len(body) / (1024 * 1024), 2)
     asset_store.add(kind, target.name, value, size_mb if kind == "outro" else None)

@@ -50,6 +50,10 @@ ekstensi tersebut untuk origin ini kalau ingin console bersih.
   database**; file asli di `pipeline/assets/` tetap utuh dan tidak pernah
   disentuh. Impor file dari disk hanya dilakukan sekali per database, jadi aset
   yang sudah dihapus tidak muncul lagi setelah reload.
+  Mengunggah file dengan nama yang sudah ada tidak membuat salinan `-2`:
+  isi identik memakai file yang sama, isi berbeda memperbarui file itu
+  di tempat. Jadi satu nama = satu file, dan aset yang dihapus bisa
+  dimunculkan lagi cukup dengan mengunggah ulang file yang sama.
 - Tuning parameter: top/min/max, duration plan, include/exclude, limit,
   layout, facecam, game rect, template, caption, watermark, outro,
   filter cutscene/black/motion, dan opsi cache.

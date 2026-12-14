@@ -21,6 +21,7 @@ from backend.app import (  # noqa: E402
     JobRequest,
     _log_tail,
     _safe_asset_name,
+    _store_asset_file,
     build_command,
 )
 
@@ -178,6 +179,39 @@ class AssetGuardTest(unittest.TestCase):
         for name in ("", "   ", ".env.png"):
             with self.assertRaises(HTTPException):
                 _safe_asset_name("watermark", name)
+
+
+class AssetFileTest(unittest.TestCase):
+    """Upload ulang tidak boleh membuat file salinan (-2, -3, ...)."""
+
+    def setUp(self) -> None:
+        self.dir = Path(tempfile.mkdtemp())
+
+    def test_writes_new_file(self) -> None:
+        target = self.dir / "logo.png"
+        _store_asset_file(target, b"isi-baru")
+        self.assertEqual(target.read_bytes(), b"isi-baru")
+        self.assertEqual(len(list(self.dir.iterdir())), 1)
+
+    def test_same_name_same_content_keeps_single_file(self) -> None:
+        target = self.dir / "logo.png"
+        _store_asset_file(target, b"isi-sama")
+        _store_asset_file(target, b"isi-sama")
+        self.assertEqual(len(list(self.dir.iterdir())), 1)
+        self.assertEqual(target.read_bytes(), b"isi-sama")
+
+    def test_same_name_different_content_updates_in_place(self) -> None:
+        target = self.dir / "logo.png"
+        _store_asset_file(target, b"versi-lama")
+        _store_asset_file(target, b"versi-baru")
+        self.assertEqual(len(list(self.dir.iterdir())), 1)
+        self.assertEqual(target.read_bytes(), b"versi-baru")
+
+    def test_does_not_create_numbered_copies(self) -> None:
+        for _ in range(3):
+            _store_asset_file(self.dir / "logo.png", b"isi")
+        names = sorted(path.name for path in self.dir.iterdir())
+        self.assertEqual(names, ["logo.png"])
 
 
 class AssetStoreTest(unittest.TestCase):
