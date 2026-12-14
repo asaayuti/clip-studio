@@ -6,6 +6,7 @@ import type { ReactNode } from "react";
 
 import {
   api,
+  deleteAsset,
   uploadAsset,
   type AssetKind,
 } from "@/lib/api";
@@ -265,6 +266,20 @@ export default function Home() {
       const saved = await uploadAsset(kind, file);
       await refreshAssets();
       update(kind, saved.value);
+    } catch (exc) {
+      setError(exc instanceof Error ? exc.message : String(exc));
+    } finally {
+      setAssetBusy(false);
+    }
+  };
+
+  const removeAsset = async (kind: AssetKind, value: string) => {
+    setAssetBusy(true);
+    setError(null);
+    try {
+      await deleteAsset(value);
+      await refreshAssets();
+      if (form[kind] === value) update(kind, "");
     } catch (exc) {
       setError(exc instanceof Error ? exc.message : String(exc));
     } finally {
@@ -1111,6 +1126,16 @@ export default function Home() {
                           />
                           <span>{asset.name.replace(/\.[^.]+$/, "")}</span>
                         </button>
+                        <button
+                          type="button"
+                          className="asset-remove"
+                          aria-label={t.removeAssetAria(asset.name)}
+                          onClick={() =>
+                            void removeAsset("watermark", asset.value)
+                          }
+                        >
+                          ×
+                        </button>
                       </div>
                     ))}
                     <button
@@ -1219,6 +1244,14 @@ export default function Home() {
                             {asset.name}
                             {asset.size_mb ? ` · ${asset.size_mb} MB` : ""}
                           </span>
+                        </button>
+                        <button
+                          type="button"
+                          className="asset-remove"
+                          aria-label={t.removeAssetAria(asset.name)}
+                          onClick={() => void removeAsset("outro", asset.value)}
+                        >
+                          ×
                         </button>
                       </div>
                     ))}

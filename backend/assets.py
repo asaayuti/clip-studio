@@ -1,7 +1,8 @@
 """Metadata aset dashboard (SQLite).
 
 File aset tetap tinggal di `pipeline/assets/`; database hanya menyimpan daftar
-dan ukuran. Tidak ada operasi yang menghapus atau menyembunyikan file.
+dan ukuran. Menghapus aset dari dashboard hanya menghapus baris database —
+file di disk tidak pernah disentuh.
 """
 
 from __future__ import annotations
@@ -20,6 +21,11 @@ CREATE TABLE IF NOT EXISTS assets (
     value TEXT NOT NULL UNIQUE,
     size_mb REAL,
     created_at REAL NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS meta (
+    key TEXT PRIMARY KEY,
+    value TEXT NOT NULL
 );
 """
 
@@ -63,6 +69,33 @@ class AssetStore:
                 )
                 added += cur.rowcount
         return added
+
+    def seed_once(self, entries: dict[str, list[dict]]) -> int:
+        """Impor file di disk satu kali saja.
+
+        Tanpa penanda ini, aset yang sudah dihapus dari database akan muncul
+        lagi setiap daftar dibuka karena file aslinya tetap ada di disk.
+        """
+        with self._connect() as conn:
+            done = conn.execute(
+                "SELECT value FROM meta WHERE key = 'seeded'"
+            ).fetchone()
+        if done:
+            return 0
+        added = 0
+        for kind, items in entries.items():
+            added += self.seed(kind, items)
+        with self._connect() as conn:
+            conn.execute(
+                "INSERT OR REPLACE INTO meta (key, value) VALUES ('seeded', '1')"
+            )
+        return added
+
+    def delete(self, value: str) -> bool:
+        """Hapus satu baris dari database; file di disk tidak disentuh."""
+        with self._connect() as conn:
+            cur = conn.execute("DELETE FROM assets WHERE value = ?", (value,))
+        return cur.rowcount > 0
 
     def list(self, kind: str) -> list[dict]:
         """Aset yang sedang tampil di galeri."""

@@ -797,10 +797,16 @@ asset_store = AssetStore(ASSET_DB)
 
 
 def _seed_assets() -> None:
-    """Sinkronkan file di disk ke database (mis. file yang disalin manual)."""
-    asset_store.seed("watermark", _asset_candidates("watermark", (ASSET_DIR,)))
-    asset_store.seed(
-        "outro", _asset_candidates("outro", (ASSET_DIR, ASSET_DIR / "outro"))
+    """Impor file di disk ke database, sekali saja per database.
+
+    Setelah itu daftar sepenuhnya dikelola database: aset yang dihapus dari
+    dashboard tidak muncul lagi walau filenya masih ada di disk.
+    """
+    asset_store.seed_once(
+        {
+            "watermark": _asset_candidates("watermark", (ASSET_DIR,)),
+            "outro": _asset_candidates("outro", (ASSET_DIR, ASSET_DIR / "outro")),
+        }
     )
 
 
@@ -812,6 +818,14 @@ def assets() -> dict:
         "watermark": asset_store.list("watermark"),
         "outro": asset_store.list("outro"),
     }
+
+
+@app.delete("/api/assets")
+def delete_asset(path: str) -> dict:
+    """Hapus aset dari database; file di pipeline/assets/ tetap utuh."""
+    if not asset_store.delete(path):
+        raise HTTPException(status_code=404, detail="aset tidak ada di daftar")
+    return {"ok": True, "removed": path}
 
 
 @app.get("/api/assets/file")

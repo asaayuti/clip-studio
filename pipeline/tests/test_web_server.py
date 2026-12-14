@@ -208,6 +208,23 @@ class AssetStoreTest(unittest.TestCase):
         self.store.add("watermark", "a.png", "assets/a.png", None)
         self.assertEqual(len(self.store.list("watermark")), 1)
 
+    def test_delete_removes_only_database_row(self) -> None:
+        self.store.add("watermark", "a.png", "assets/a.png", None)
+        self.assertTrue(self.store.delete("assets/a.png"))
+        self.assertEqual(self.store.list("watermark"), [])
+
+    def test_delete_unknown_returns_false(self) -> None:
+        self.assertFalse(self.store.delete("assets/tidak-ada.png"))
+
+    def test_seed_once_does_not_readd_deleted_assets(self) -> None:
+        entries = {
+            "watermark": [{"name": "a.png", "value": "assets/a.png", "size_mb": None}]
+        }
+        self.assertEqual(self.store.seed_once(entries), 1)
+        self.store.delete("assets/a.png")
+        self.assertEqual(self.store.seed_once(entries), 0)
+        self.assertEqual(self.store.list("watermark"), [])
+
     def test_seed_is_idempotent(self) -> None:
         entries = [{"name": "a.png", "value": "assets/a.png", "size_mb": None}]
         self.assertEqual(self.store.seed("watermark", entries), 1)

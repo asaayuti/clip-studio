@@ -118,6 +118,7 @@ export type Dict = {
   watermarkImage: string;
   watermarkHint: string;
   addAsset: string;
+  removeAssetAria: (name: string) => string;
   watermarkAlt: (name: string) => string;
   noImages: string;
   watermarkPosition: string;
@@ -315,6 +316,7 @@ const en: Dict = {
   watermarkImage: "Watermark (image)",
   watermarkHint: "click to select, + to add a file, × to remove; empty means none",
   addAsset: "Add",
+  removeAssetAria: (name) => `Remove ${name} from the dashboard`,
   watermarkAlt: (name) => `Watermark ${name}`,
   noImages: "No image files in assets/ yet.",
   watermarkPosition: "Watermark position",
@@ -513,6 +515,7 @@ const id: Dict = {
   watermarkImage: "Watermark (gambar)",
   watermarkHint: "klik untuk memilih, + untuk menambah file, × untuk menghapus",
   addAsset: "Tambah",
+  removeAssetAria: (name) => `Hapus ${name} dari dashboard`,
   watermarkAlt: (name) => `Watermark ${name}`,
   noImages: "Belum ada berkas gambar di assets/.",
   watermarkPosition: "Posisi watermark",
