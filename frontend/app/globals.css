@@ -400,6 +400,75 @@ input[type="checkbox"] {
   white-space: nowrap;
 }
 
+.asset-card {
+  position: relative;
+}
+
+.asset-pick {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.asset-remove {
+  position: absolute;
+  top: -7px;
+  right: -7px;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: #1a222e;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.asset-remove:hover {
+  border-color: #ff8a8a;
+  color: #ff8a8a;
+}
+
+.asset-add {
+  align-items: center;
+  justify-content: center;
+  border-style: dashed;
+  cursor: pointer;
+}
+
+.asset-add:disabled {
+  opacity: 0.5;
+  cursor: progress;
+}
+
+.asset-plus {
+  font-size: 22px;
+  line-height: 1;
+  color: var(--muted);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 .asset-card.active {
   border-color: var(--accent);
   background: rgba(198, 245, 108, 0.08);

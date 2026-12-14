@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { ReactNode } from "react";
 
-import { api } from "@/lib/api";
+import { api, deleteAsset, uploadAsset, type AssetKind } from "@/lib/api";
 import {
   DEFAULT_LANG,
   DICTS,
@@ -201,6 +201,9 @@ export default function Home() {
   const [presetName, setPresetName] = useState("");
   const [activeCustomId, setActiveCustomId] = useState<string | null>(null);
   const [assets, setAssets] = useState<AssetList>(EMPTY_ASSETS);
+  const [assetBusy, setAssetBusy] = useState(false);
+  const watermarkFileRef = useRef<HTMLInputElement>(null);
+  const outroFileRef = useRef<HTMLInputElement>(null);
   const logRef = useRef<HTMLPreElement>(null);
 
   useEffect(() => {
@@ -241,6 +244,45 @@ export default function Home() {
     }
   }, []);
 
+  const refreshAssets = useCallback(async () => {
+    try {
+      const data = await api<AssetList>("/api/assets");
+      setAssets(data);
+    } catch {
+      // galeri aset bukan hal kritis
+    }
+  }, []);
+
+  const uploadAssetFile = async (kind: AssetKind, file: File | undefined) => {
+    if (!file) return;
+    setAssetBusy(true);
+    setError(null);
+    try {
+      const saved = await uploadAsset(kind, file);
+      await refreshAssets();
+      update(kind, saved.value);
+    } catch (exc) {
+      setError(exc instanceof Error ? exc.message : String(exc));
+    } finally {
+      setAssetBusy(false);
+    }
+  };
+
+  const removeAsset = async (kind: AssetKind, value: string) => {
+    if (!window.confirm(t.confirmRemoveAsset(value))) return;
+    setAssetBusy(true);
+    setError(null);
+    try {
+      await deleteAsset(value);
+      await refreshAssets();
+      if (form[kind] === value) update(kind, "");
+    } catch (exc) {
+      setError(exc instanceof Error ? exc.message : String(exc));
+    } finally {
+      setAssetBusy(false);
+    }
+  };
+
   useEffect(() => {
     let alive = true;
     api<{ presets: Preset[] }>("/api/presets")
@@ -248,11 +290,7 @@ export default function Home() {
         if (alive) setPresets(data.presets);
       })
       .catch(() => undefined);
-    api<AssetList>("/api/assets")
-      .then((data) => {
-        if (alive) setAssets(data);
-      })
-      .catch(() => undefined);
+    void refreshAssets();
     api<{ ok: boolean }>("/api/health")
       .then(() => {
         if (alive) setOnline(true);
@@ -264,7 +302,7 @@ export default function Home() {
     return () => {
       alive = false;
     };
-  }, [refreshRecent]);
+  }, [refreshRecent, refreshAssets]);
 
   useEffect(() => {
     if (!activeId) return;
@@ -1054,19 +1092,18 @@ export default function Home() {
                 <small>{t.brandingSubtitle}</small>
               </div>
               <div className="grid">
-                <Field
-                  label={t.watermarkImage}
-                  hint={t.watermarkHint}
-                >
-                  {assets.watermark.length > 0 ? (
-                    <div className="asset-grid">
-                      {assets.watermark.map((asset) => (
+                <Field label={t.watermarkImage} hint={t.watermarkHint}>
+                  <div className="asset-grid">
+                    {assets.watermark.map((asset) => (
+                      <div
+                        key={asset.value}
+                        className={`asset-card ${
+                          form.watermark === asset.value ? "active" : ""
+                        }`}
+                      >
                         <button
-                          key={asset.value}
                           type="button"
-                          className={`asset-card ${
-                            form.watermark === asset.value ? "active" : ""
-                          }`}
+                          className="asset-pick"
                           onClick={() =>
                             update(
                               "watermark",
@@ -1085,18 +1122,42 @@ export default function Home() {
                           />
                           <span>{asset.name.replace(/\.[^.]+$/, "")}</span>
                         </button>
-                      ))}
-                    </div>
-                  ) : (
-                    <p className="hint">{t.noImages}</p>
-                  )}
-                  <input
-                    value={form.watermark}
-                    onChange={(event) =>
-                      update("watermark", event.target.value)
-                    }
-                    placeholder="assets/watermark.png"
-                  />
+                        <button
+                          type="button"
+                          className="asset-remove"
+                          aria-label={t.removeAssetAria(asset.name)}
+                          onClick={() =>
+                            void removeAsset("watermark", asset.value)
+                          }
+                        >
+                          ×
+                        </button>
+                      </div>
+                    ))}
+                    <button
+                      type="button"
+                      className="asset-card asset-add"
+                      onClick={() => watermarkFileRef.current?.click()}
+                      disabled={assetBusy}
+                      title={t.addAsset}
+                    >
+                      <span className="asset-plus">+</span>
+                      <span>{t.addAsset}</span>
+                    </button>
+                    <input
+                      ref={watermarkFileRef}
+                      className="visually-hidden"
+                      type="file"
+                      accept=".png,.webp,.jpg,.jpeg"
+                      onChange={(event) => {
+                        void uploadAssetFile(
+                          "watermark",
+                          event.target.files?.[0],
+                        );
+                        event.target.value = "";
+                      }}
+                    />
+                  </div>
                 </Field>
                 <Field label={t.watermarkPosition} hidden={!advanced}>
                   <select
@@ -1148,19 +1209,18 @@ export default function Home() {
                     }
                   />
                 </Field>
-                <Field
-                  label={t.outroVideo}
-                  hint={t.outroHint}
-                >
-                  {assets.outro.length > 0 ? (
-                    <div className="asset-grid">
-                      {assets.outro.map((asset) => (
+                <Field label={t.outroVideo} hint={t.outroHint}>
+                  <div className="asset-grid">
+                    {assets.outro.map((asset) => (
+                      <div
+                        key={asset.value}
+                        className={`asset-card ${
+                          form.outro === asset.value ? "active" : ""
+                        }`}
+                      >
                         <button
-                          key={asset.value}
                           type="button"
-                          className={`asset-card ${
-                            form.outro === asset.value ? "active" : ""
-                          }`}
+                          className="asset-pick"
                           onClick={() =>
                             update(
                               "outro",
@@ -1181,16 +1241,37 @@ export default function Home() {
                             {asset.size_mb ? ` · ${asset.size_mb} MB` : ""}
                           </span>
                         </button>
-                      ))}
-                    </div>
-                  ) : (
-                    <p className="hint">{t.noVideos}</p>
-                  )}
-                  <input
-                    value={form.outro}
-                    onChange={(event) => update("outro", event.target.value)}
-                    placeholder="assets/outro.mp4"
-                  />
+                        <button
+                          type="button"
+                          className="asset-remove"
+                          aria-label={t.removeAssetAria(asset.name)}
+                          onClick={() => void removeAsset("outro", asset.value)}
+                        >
+                          ×
+                        </button>
+                      </div>
+                    ))}
+                    <button
+                      type="button"
+                      className="asset-card asset-add"
+                      onClick={() => outroFileRef.current?.click()}
+                      disabled={assetBusy}
+                      title={t.addAsset}
+                    >
+                      <span className="asset-plus">+</span>
+                      <span>{t.addAsset}</span>
+                    </button>
+                    <input
+                      ref={outroFileRef}
+                      className="visually-hidden"
+                      type="file"
+                      accept=".mp4,.mov,.webm"
+                      onChange={(event) => {
+                        void uploadAssetFile("outro", event.target.files?.[0]);
+                        event.target.value = "";
+                      }}
+                    />
+                  </div>
                   {form.outro ? (
                     <video
                       key={form.outro}

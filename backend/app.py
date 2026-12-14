@@ -814,6 +814,93 @@ def asset_file(path: str) -> FileResponse:
     return FileResponse(target)
 
 
+MAX_UPLOAD_BYTES = 100 * 1024 * 1024
+
+
+def _asset_kind(kind: str) -> tuple[str, ...]:
+    allowed = ASSET_KINDS.get(kind)
+    if not allowed:
+        raise HTTPException(status_code=400, detail=f"jenis aset tidak dikenal: {kind}")
+    return allowed
+
+
+def _safe_asset_name(kind: str, name: str) -> str:
+    """Nama file yang aman: hanya basename, tanpa file tersembunyi."""
+    allowed = _asset_kind(kind)
+    safe = Path(name or "").name.strip()
+    if not safe or safe.startswith("."):
+        raise HTTPException(status_code=400, detail="nama file tidak valid")
+    if Path(safe).suffix.lower() not in allowed:
+        raise HTTPException(
+            status_code=400,
+            detail=f"format {kind} harus salah satu: {', '.join(allowed)}",
+        )
+    return safe
+
+
+def _asset_target(path: str) -> Path:
+    """Path aset di dalam assets/; menolak path di luar folder itu."""
+    target = Path(path).expanduser()
+    if not target.is_absolute():
+        target = PIPELINE / target
+    target = target.resolve()
+    try:
+        target.relative_to(ASSET_DIR.resolve())
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail="path tidak valid") from exc
+    return target
+
+
+def _unique_asset_path(name: str) -> Path:
+    """Hindari menimpa file lama: tambah -2, -3, ... sebelum ekstensi."""
+    target = ASSET_DIR / name
+    if not target.exists():
+        return target
+    stem, suffix = Path(name).stem, Path(name).suffix
+    for index in range(2, 1000):
+        candidate = ASSET_DIR / f"{stem}-{index}{suffix}"
+        if not candidate.exists():
+            return candidate
+    raise HTTPException(status_code=409, detail="terlalu banyak file dengan nama sama")
+
+
+@app.post("/api/assets")
+async def upload_asset(kind: str, name: str, request: Request) -> dict:
+    """Simpan aset baru dari dashboard ke folder assets/."""
+    safe = _safe_asset_name(kind, name)
+    body = await request.body()
+    if not body:
+        raise HTTPException(status_code=400, detail="file kosong")
+    if len(body) > MAX_UPLOAD_BYTES:
+        limit = MAX_UPLOAD_BYTES // (1024 * 1024)
+        raise HTTPException(
+            status_code=413, detail=f"file terlalu besar (maks {limit} MB)"
+        )
+    ASSET_DIR.mkdir(parents=True, exist_ok=True)
+    target = _unique_asset_path(safe)
+    try:
+        target.relative_to(ASSET_DIR.resolve())
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail="path tidak valid") from exc
+    target.write_bytes(body)
+    return {
+        "ok": True,
+        "value": f"{ASSET_DIR.name}/{target.name}",
+        "name": target.name,
+        "size_mb": round(len(body) / (1024 * 1024), 2),
+    }
+
+
+@app.delete("/api/assets")
+def delete_asset(path: str) -> dict:
+    """Hapus satu aset di dalam folder assets/."""
+    target = _asset_target(path)
+    if not target.is_file():
+        raise HTTPException(status_code=404, detail="aset tidak ada")
+    target.unlink()
+    return {"ok": True, "removed": path}
+
+
 @app.post("/api/jobs")
 def create_job(req: JobRequest) -> dict:
     job = manager.submit(req)

@@ -117,6 +117,9 @@ export type Dict = {
   brandingSubtitle: string;
   watermarkImage: string;
   watermarkHint: string;
+  addAsset: string;
+  removeAssetAria: (name: string) => string;
+  confirmRemoveAsset: (name: string) => string;
   watermarkAlt: (name: string) => string;
   noImages: string;
   watermarkPosition: string;
@@ -312,7 +315,11 @@ const en: Dict = {
   brandingSection: "Branding & output",
   brandingSubtitle: "watermark, outro, post caption",
   watermarkImage: "Watermark (image)",
-  watermarkHint: "click an image to select; leave empty for no watermark",
+  watermarkHint: "click to select, + to add a file, × to remove; empty means none",
+  addAsset: "Add",
+  removeAssetAria: (name) => `Remove ${name}`,
+  confirmRemoveAsset: (name) =>
+    `Delete ${name} from assets/? This cannot be undone.`,
   watermarkAlt: (name) => `Watermark ${name}`,
   noImages: "No image files in assets/ yet.",
   watermarkPosition: "Watermark position",
@@ -324,7 +331,7 @@ const en: Dict = {
   watermarkMargin: "Watermark margin (%)",
   watermarkCover: "Watermark cover",
   outroVideo: "Outro (video)",
-  outroHint: "click a video to select; leave empty for no outro",
+  outroHint: "click to select, + to add a file, × to remove; empty means none",
   noVideos: "No video files in assets/ yet.",
   postCaption: "Post caption",
   hashtag: "Hashtag",
@@ -509,7 +516,11 @@ const id: Dict = {
   brandingSection: "Branding & output",
   brandingSubtitle: "watermark, outro, caption posting",
   watermarkImage: "Watermark (gambar)",
-  watermarkHint: "klik gambar untuk memilih; kosongkan untuk tanpa watermark",
+  watermarkHint: "klik untuk memilih, + untuk menambah file, × untuk menghapus",
+  addAsset: "Tambah",
+  removeAssetAria: (name) => `Hapus ${name}`,
+  confirmRemoveAsset: (name) =>
+    `Hapus ${name} dari assets/? Tindakan ini tidak bisa dibatalkan.`,
   watermarkAlt: (name) => `Watermark ${name}`,
   noImages: "Belum ada berkas gambar di assets/.",
   watermarkPosition: "Posisi watermark",
@@ -521,7 +532,7 @@ const id: Dict = {
   watermarkMargin: "Margin watermark (%)",
   watermarkCover: "Cover watermark",
   outroVideo: "Outro (video)",
-  outroHint: "klik video untuk memilih; kosongkan untuk tanpa outro",
+  outroHint: "klik untuk memilih, + untuk menambah file, × untuk menghapus",
   noVideos: "Belum ada berkas video di assets/.",
   postCaption: "Post caption",
   hashtag: "Hashtag",

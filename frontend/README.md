@@ -44,6 +44,9 @@ ekstensi tersebut untuk origin ini kalau ingin console bersih.
 - Tombol bahasa **EN/ID** di header: default English, seluruh label/placeholder/
   pesan status ikut berganti, pilihan disimpan di browser (localStorage).
 - Preset GTA VI dan KOF.
+- Kelola aset dari dashboard: kartu **+** untuk mengunggah watermark/outro
+  (tersimpan di `pipeline/assets/`), tombol **×** untuk menghapus. Kolom path
+  manual sudah dihapus; pilihan aset dilakukan lewat kartu.
 - Tuning parameter: top/min/max, duration plan, include/exclude, limit,
   layout, facecam, game rect, template, caption, watermark, outro,
   filter cutscene/black/motion, dan opsi cache.

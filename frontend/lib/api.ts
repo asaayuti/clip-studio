@@ -1,15 +1,6 @@
-export async function api<T>(
-  path: string,
-  init?: RequestInit,
-): Promise<T> {
-  const res = await fetch(path, {
-    ...init,
-    headers: {
-      "Content-Type": "application/json",
-      ...(init?.headers ?? {}),
-    },
-    cache: "no-store",
-  });
+export type AssetKind = "watermark" | "outro";
+
+async function parse<T>(res: Response): Promise<T> {
   const text = await res.text();
   let data: unknown = null;
   try {
@@ -29,4 +20,42 @@ export async function api<T>(
     throw new Error(detail);
   }
   return data as T;
+}
+
+export async function api<T>(
+  path: string,
+  init?: RequestInit,
+): Promise<T> {
+  const res = await fetch(path, {
+    ...init,
+    headers: {
+      "Content-Type": "application/json",
+      ...(init?.headers ?? {}),
+    },
+    cache: "no-store",
+  });
+  return parse<T>(res);
+}
+
+export async function uploadAsset(
+  kind: AssetKind,
+  file: File,
+): Promise<{ value: string; name: string }> {
+  const query = new URLSearchParams({ kind, name: file.name });
+  const res = await fetch(`/api/assets?${query.toString()}`, {
+    method: "POST",
+    headers: { "Content-Type": file.type || "application/octet-stream" },
+    body: file,
+    cache: "no-store",
+  });
+  return parse<{ value: string; name: string }>(res);
+}
+
+export async function deleteAsset(value: string): Promise<void> {
+  const query = new URLSearchParams({ path: value });
+  const res = await fetch(`/api/assets?${query.toString()}`, {
+    method: "DELETE",
+    cache: "no-store",
+  });
+  await parse<{ ok: boolean }>(res);
 }

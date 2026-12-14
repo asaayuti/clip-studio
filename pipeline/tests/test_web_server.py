@@ -18,7 +18,9 @@ from backend.app import (  # noqa: E402
     JOB_SUFFIX,
     PRESETS,
     JobRequest,
+    _asset_target,
     _log_tail,
+    _safe_asset_name,
     build_command,
 )
 
@@ -146,3 +148,43 @@ class DiskResultTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class AssetGuardTest(unittest.TestCase):
+    """Pengaman upload/hapus aset: nama file dan path."""
+
+    def test_safe_name_keeps_basename(self) -> None:
+        self.assertEqual(_safe_asset_name("watermark", "logo.png"), "logo.png")
+        self.assertEqual(
+            _safe_asset_name("outro", "Outro Final.MP4"), "Outro Final.MP4"
+        )
+
+    def test_safe_name_strips_directories(self) -> None:
+        self.assertEqual(
+            _safe_asset_name("watermark", "../../etc/logo.png"), "logo.png"
+        )
+
+    def test_wrong_extension_rejected(self) -> None:
+        with self.assertRaises(HTTPException):
+            _safe_asset_name("watermark", "movie.mp4")
+        with self.assertRaises(HTTPException):
+            _safe_asset_name("outro", "logo.png")
+
+    def test_unknown_kind_rejected(self) -> None:
+        with self.assertRaises(HTTPException):
+            _safe_asset_name("avatar", "logo.png")
+
+    def test_hidden_or_empty_name_rejected(self) -> None:
+        for name in ("", "   ", ".env.png"):
+            with self.assertRaises(HTTPException):
+                _safe_asset_name("watermark", name)
+
+    def test_asset_target_rejects_outside_assets(self) -> None:
+        for path in ("assets/../../backend/app.py", "/etc/passwd", "clips/x.png"):
+            with self.assertRaises(HTTPException):
+                _asset_target(path)
+
+    def test_asset_target_accepts_inside_assets(self) -> None:
+        self.assertTrue(
+            str(_asset_target("assets/logo.png")).endswith("/assets/logo.png")
+        )
