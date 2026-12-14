@@ -19,7 +19,6 @@ from backend.app import (  # noqa: E402
     JOB_SUFFIX,
     PRESETS,
     JobRequest,
-    _asset_target,
     _log_tail,
     _safe_asset_name,
     build_command,
@@ -180,19 +179,9 @@ class AssetGuardTest(unittest.TestCase):
             with self.assertRaises(HTTPException):
                 _safe_asset_name("watermark", name)
 
-    def test_asset_target_rejects_outside_assets(self) -> None:
-        for path in ("assets/../../backend/app.py", "/etc/passwd", "clips/x.png"):
-            with self.assertRaises(HTTPException):
-                _asset_target(path)
-
-    def test_asset_target_accepts_inside_assets(self) -> None:
-        self.assertTrue(
-            str(_asset_target("assets/logo.png")).endswith("/assets/logo.png")
-        )
-
 
 class AssetStoreTest(unittest.TestCase):
-    """Metadata aset: menyembunyikan dari galeri tidak menghapus file."""
+    """Metadata aset di SQLite (tanpa operasi hapus/sembunyi)."""
 
     def setUp(self) -> None:
         self._tmp = tempfile.TemporaryDirectory()
@@ -214,29 +203,9 @@ class AssetStoreTest(unittest.TestCase):
         self.assertEqual([i["name"] for i in self.store.list("outro")], ["end.mp4"])
         self.assertEqual(len(self.store.list("watermark")), 1)
 
-    def test_hide_removes_from_list_but_counts(self) -> None:
-        self.store.add("watermark", "logo.png", "assets/logo.png", None)
-        self.assertTrue(self.store.hide("assets/logo.png"))
-        self.assertEqual(self.store.list("watermark"), [])
-        self.assertEqual(self.store.hidden_count(), 1)
-
-    def test_hide_unknown_value_returns_false(self) -> None:
-        self.assertFalse(self.store.hide("assets/tidak-ada.png"))
-
-    def test_restore_all_brings_items_back(self) -> None:
+    def test_add_same_value_keeps_single_row(self) -> None:
         self.store.add("watermark", "a.png", "assets/a.png", None)
-        self.store.add("watermark", "b.png", "assets/b.png", None)
-        self.store.hide("assets/a.png")
-        self.store.hide("assets/b.png")
-        self.assertEqual(self.store.restore_all(), 2)
-        self.assertEqual(len(self.store.list("watermark")), 2)
-        self.assertEqual(self.store.hidden_count(), 0)
-
-    def test_add_same_value_reuses_and_unhides(self) -> None:
         self.store.add("watermark", "a.png", "assets/a.png", None)
-        self.store.hide("assets/a.png")
-        self.store.add("watermark", "a.png", "assets/a.png", None)
-        self.assertEqual(self.store.hidden_count(), 0)
         self.assertEqual(len(self.store.list("watermark")), 1)
 
     def test_seed_is_idempotent(self) -> None:

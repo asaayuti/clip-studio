@@ -50,20 +50,3 @@ export async function uploadAsset(
   });
   return parse<{ value: string; name: string }>(res);
 }
-
-export async function restoreAssets(): Promise<void> {
-  const res = await fetch("/api/assets/restore", {
-    method: "POST",
-    cache: "no-store",
-  });
-  await parse<{ ok: boolean }>(res);
-}
-
-export async function hideAsset(value: string): Promise<void> {
-  const query = new URLSearchParams({ path: value });
-  const res = await fetch(`/api/assets?${query.toString()}`, {
-    method: "DELETE",
-    cache: "no-store",
-  });
-  await parse<{ ok: boolean }>(res);
-}

@@ -149,8 +149,6 @@ export type AssetOption = {
 export type AssetList = {
   watermark: AssetOption[];
   outro: AssetOption[];
-  /** Jumlah aset yang disingkirkan dari galeri (file tetap di disk). */
-  hidden_count: number;
 };
 
 export const DEFAULT_FORM: JobForm = {

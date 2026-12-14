@@ -806,19 +806,12 @@ def _seed_assets() -> None:
 
 @app.get("/api/assets")
 def assets() -> dict:
-    """Aset watermark/outro dari database, plus jumlah yang disembunyikan."""
+    """Aset watermark (gambar) dan outro (video) dari database."""
     _seed_assets()
     return {
         "watermark": asset_store.list("watermark"),
         "outro": asset_store.list("outro"),
-        "hidden_count": asset_store.hidden_count(),
     }
-
-
-@app.post("/api/assets/restore")
-def restore_assets() -> dict:
-    """Tampilkan lagi semua aset yang pernah disingkirkan."""
-    return {"ok": True, "restored": asset_store.restore_all()}
 
 
 @app.get("/api/assets/file")
@@ -858,19 +851,6 @@ def _safe_asset_name(kind: str, name: str) -> str:
     return safe
 
 
-def _asset_target(path: str) -> Path:
-    """Path aset di dalam assets/; menolak path di luar folder itu."""
-    target = Path(path).expanduser()
-    if not target.is_absolute():
-        target = PIPELINE / target
-    target = target.resolve()
-    try:
-        target.relative_to(ASSET_DIR.resolve())
-    except ValueError as exc:
-        raise HTTPException(status_code=400, detail="path tidak valid") from exc
-    return target
-
-
 def _unique_asset_path(name: str) -> Path:
     """Hindari menimpa file lama: tambah -2, -3, ... sebelum ekstensi."""
     target = ASSET_DIR / name
@@ -907,14 +887,6 @@ async def upload_asset(kind: str, name: str, request: Request) -> dict:
     size_mb = round(len(body) / (1024 * 1024), 2)
     asset_store.add(kind, target.name, value, size_mb if kind == "outro" else None)
     return {"ok": True, "value": value, "name": target.name, "size_mb": size_mb}
-
-
-@app.delete("/api/assets")
-def delete_asset(path: str) -> dict:
-    """Singkirkan aset dari galeri; file di disk tetap utuh."""
-    if not asset_store.hide(path):
-        raise HTTPException(status_code=404, detail="aset tidak ada di daftar")
-    return {"ok": True, "hidden": path}
 
 
 @app.post("/api/jobs")

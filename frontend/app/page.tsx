@@ -6,8 +6,6 @@ import type { ReactNode } from "react";
 
 import {
   api,
-  hideAsset as hideAssetRequest,
-  restoreAssets,
   uploadAsset,
   type AssetKind,
 } from "@/lib/api";
@@ -29,7 +27,7 @@ import {
   type Preset,
 } from "@/lib/types";
 
-const EMPTY_ASSETS: AssetList = { watermark: [], outro: [], hidden_count: 0 };
+const EMPTY_ASSETS: AssetList = { watermark: [], outro: [] };
 
 function assetUrl(value: string) {
   return `/api/assets/file?path=${encodeURIComponent(value)}`;
@@ -267,33 +265,6 @@ export default function Home() {
       const saved = await uploadAsset(kind, file);
       await refreshAssets();
       update(kind, saved.value);
-    } catch (exc) {
-      setError(exc instanceof Error ? exc.message : String(exc));
-    } finally {
-      setAssetBusy(false);
-    }
-  };
-
-  const hideAsset = async (kind: AssetKind, value: string) => {
-    setAssetBusy(true);
-    setError(null);
-    try {
-      await hideAssetRequest(value);
-      await refreshAssets();
-      if (form[kind] === value) update(kind, "");
-    } catch (exc) {
-      setError(exc instanceof Error ? exc.message : String(exc));
-    } finally {
-      setAssetBusy(false);
-    }
-  };
-
-  const restoreHiddenAssets = async () => {
-    setAssetBusy(true);
-    setError(null);
-    try {
-      await restoreAssets();
-      await refreshAssets();
     } catch (exc) {
       setError(exc instanceof Error ? exc.message : String(exc));
     } finally {
@@ -1140,16 +1111,6 @@ export default function Home() {
                           />
                           <span>{asset.name.replace(/\.[^.]+$/, "")}</span>
                         </button>
-                        <button
-                          type="button"
-                          className="asset-remove"
-                          aria-label={t.removeAssetAria(asset.name)}
-                          onClick={() =>
-                            void hideAsset("watermark", asset.value)
-                          }
-                        >
-                          ×
-                        </button>
                       </div>
                     ))}
                     <button
@@ -1259,14 +1220,6 @@ export default function Home() {
                             {asset.size_mb ? ` · ${asset.size_mb} MB` : ""}
                           </span>
                         </button>
-                        <button
-                          type="button"
-                          className="asset-remove"
-                          aria-label={t.removeAssetAria(asset.name)}
-                          onClick={() => void hideAsset("outro", asset.value)}
-                        >
-                          ×
-                        </button>
                       </div>
                     ))}
                     <button
@@ -1319,16 +1272,6 @@ export default function Home() {
                   />
                 </Field>
               </div>
-              {assets.hidden_count > 0 ? (
-                <button
-                  type="button"
-                  className="ghost-btn"
-                  onClick={() => void restoreHiddenAssets()}
-                  disabled={assetBusy}
-                >
-                  {t.restoreHidden(assets.hidden_count)}
-                </button>
-              ) : null}
               <div className="checks">
                 <Check
                   label={t.poster}

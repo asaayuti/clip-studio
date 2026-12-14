@@ -1,8 +1,7 @@
 """Metadata aset dashboard (SQLite).
 
-File aset tetap tinggal di `pipeline/assets/`; database hanya menyimpan daftar,
-ukuran, dan status tampil/sembunyi. Menyingkirkan aset dari galeri **tidak**
-menghapus file di disk.
+File aset tetap tinggal di `pipeline/assets/`; database hanya menyimpan daftar
+dan ukuran. Tidak ada operasi yang menghapus atau menyembunyikan file.
 """
 
 from __future__ import annotations
@@ -20,8 +19,7 @@ CREATE TABLE IF NOT EXISTS assets (
     filename TEXT NOT NULL,
     value TEXT NOT NULL UNIQUE,
     size_mb REAL,
-    created_at REAL NOT NULL,
-    hidden INTEGER NOT NULL DEFAULT 0
+    created_at REAL NOT NULL
 );
 """
 
@@ -71,14 +69,14 @@ class AssetStore:
         with self._connect() as conn:
             rows = conn.execute(
                 "SELECT filename AS name, value, size_mb FROM assets"
-                " WHERE kind = ? AND hidden = 0"
+                " WHERE kind = ?"
                 " ORDER BY filename COLLATE NOCASE",
                 (kind,),
             ).fetchall()
         return [dict(row) for row in rows]
 
     def add(self, kind: str, name: str, value: str, size_mb: float | None) -> None:
-        """Tambah aset baru; nama yang sama dipakai ulang dan ditampilkan lagi."""
+        """Tambah aset baru; nama yang sama hanya diperbarui metadatanya."""
         with self._connect() as conn:
             conn.execute(
                 "INSERT INTO assets (kind, filename, value, size_mb, created_at)"
@@ -86,8 +84,7 @@ class AssetStore:
                 " ON CONFLICT(value) DO UPDATE SET"
                 "  kind = excluded.kind,"
                 "  filename = excluded.filename,"
-                "  size_mb = excluded.size_mb,"
-                "  hidden = 0",
+                "  size_mb = excluded.size_mb",
                 (kind, name, value, size_mb, time.time()),
             )
 

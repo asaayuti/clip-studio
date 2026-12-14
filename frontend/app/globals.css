@@ -418,27 +418,6 @@ input[type="checkbox"] {
   cursor: pointer;
 }
 
-.asset-remove {
-  position: absolute;
-  top: -7px;
-  right: -7px;
-  width: 18px;
-  height: 18px;
-  padding: 0;
-  border: 1px solid var(--line);
-  border-radius: 50%;
-  background: #1a222e;
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 1;
-  cursor: pointer;
-}
-
-.asset-remove:hover {
-  border-color: #ff8a8a;
-  color: #ff8a8a;
-}
-
 .asset-add {
   align-items: center;
   justify-content: center;
