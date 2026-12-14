@@ -4,7 +4,13 @@ import Image from "next/image";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { ReactNode } from "react";
 
-import { api, deleteAsset, uploadAsset, type AssetKind } from "@/lib/api";
+import {
+  api,
+  hideAsset as hideAssetRequest,
+  restoreAssets,
+  uploadAsset,
+  type AssetKind,
+} from "@/lib/api";
 import {
   DEFAULT_LANG,
   DICTS,
@@ -23,7 +29,7 @@ import {
   type Preset,
 } from "@/lib/types";
 
-const EMPTY_ASSETS: AssetList = { watermark: [], outro: [] };
+const EMPTY_ASSETS: AssetList = { watermark: [], outro: [], hidden_count: 0 };
 
 function assetUrl(value: string) {
   return `/api/assets/file?path=${encodeURIComponent(value)}`;
@@ -268,14 +274,27 @@ export default function Home() {
     }
   };
 
-  const removeAsset = async (kind: AssetKind, value: string) => {
-    if (!window.confirm(t.confirmRemoveAsset(value))) return;
+  const hideAsset = async (kind: AssetKind, value: string) => {
+    if (!window.confirm(t.confirmHideAsset(value))) return;
     setAssetBusy(true);
     setError(null);
     try {
-      await deleteAsset(value);
+      await hideAssetRequest(value);
       await refreshAssets();
       if (form[kind] === value) update(kind, "");
+    } catch (exc) {
+      setError(exc instanceof Error ? exc.message : String(exc));
+    } finally {
+      setAssetBusy(false);
+    }
+  };
+
+  const restoreHiddenAssets = async () => {
+    setAssetBusy(true);
+    setError(null);
+    try {
+      await restoreAssets();
+      await refreshAssets();
     } catch (exc) {
       setError(exc instanceof Error ? exc.message : String(exc));
     } finally {
@@ -1127,7 +1146,7 @@ export default function Home() {
                           className="asset-remove"
                           aria-label={t.removeAssetAria(asset.name)}
                           onClick={() =>
-                            void removeAsset("watermark", asset.value)
+                            void hideAsset("watermark", asset.value)
                           }
                         >
                           ×
@@ -1245,7 +1264,7 @@ export default function Home() {
                           type="button"
                           className="asset-remove"
                           aria-label={t.removeAssetAria(asset.name)}
-                          onClick={() => void removeAsset("outro", asset.value)}
+                          onClick={() => void hideAsset("outro", asset.value)}
                         >
                           ×
                         </button>
@@ -1301,6 +1320,16 @@ export default function Home() {
                   />
                 </Field>
               </div>
+              {assets.hidden_count > 0 ? (
+                <button
+                  type="button"
+                  className="ghost-btn"
+                  onClick={() => void restoreHiddenAssets()}
+                  disabled={assetBusy}
+                >
+                  {t.restoreHidden(assets.hidden_count)}
+                </button>
+              ) : null}
               <div className="checks">
                 <Check
                   label={t.poster}

@@ -45,8 +45,9 @@ ekstensi tersebut untuk origin ini kalau ingin console bersih.
   pesan status ikut berganti, pilihan disimpan di browser (localStorage).
 - Preset GTA VI dan KOF.
 - Kelola aset dari dashboard: kartu **+** untuk mengunggah watermark/outro
-  (tersimpan di `pipeline/assets/`), tombol **×** untuk menghapus. Kolom path
-  manual sudah dihapus; pilihan aset dilakukan lewat kartu.
+  (file ke `pipeline/assets/`, metadata ke SQLite `web-data/assets.db`), tombol
+  **×** untuk menyingkirkan dari galeri — file **tidak** dihapus, dan tombol
+  "Restore hidden" mengembalikannya.
 - Tuning parameter: top/min/max, duration plan, include/exclude, limit,
   layout, facecam, game rect, template, caption, watermark, outro,
   filter cutscene/black/motion, dan opsi cache.

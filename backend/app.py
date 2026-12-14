@@ -27,6 +27,8 @@ from fastapi.responses import (
 )
 from pydantic import BaseModel, Field, model_validator
 
+from backend.assets import AssetStore
+
 ROOT = Path(__file__).resolve().parents[1]
 PIPELINE = ROOT / "pipeline"
 HIGHLIGHTS = PIPELINE / "highlights.py"
@@ -790,15 +792,33 @@ def _asset_candidates(kind: str, folders: tuple[Path, ...]) -> list[dict]:
     return list(seen.values())
 
 
+ASSET_DB = ROOT / "web-data" / "assets.db"
+asset_store = AssetStore(ASSET_DB)
+
+
+def _seed_assets() -> None:
+    """Sinkronkan file di disk ke database (mis. file yang disalin manual)."""
+    asset_store.seed("watermark", _asset_candidates("watermark", (ASSET_DIR,)))
+    asset_store.seed(
+        "outro", _asset_candidates("outro", (ASSET_DIR, ASSET_DIR / "outro"))
+    )
+
+
 @app.get("/api/assets")
 def assets() -> dict:
-    """Aset watermark (gambar) dan outro (video) yang bisa dipilih di form."""
+    """Aset watermark/outro dari database, plus jumlah yang disembunyikan."""
+    _seed_assets()
     return {
-        "watermark": _asset_candidates(kind="watermark", folders=(ASSET_DIR,)),
-        "outro": _asset_candidates(
-            kind="outro", folders=(ASSET_DIR, ASSET_DIR / "outro")
-        ),
+        "watermark": asset_store.list("watermark"),
+        "outro": asset_store.list("outro"),
+        "hidden_count": asset_store.hidden_count(),
     }
+
+
+@app.post("/api/assets/restore")
+def restore_assets() -> dict:
+    """Tampilkan lagi semua aset yang pernah disingkirkan."""
+    return {"ok": True, "restored": asset_store.restore_all()}
 
 
 @app.get("/api/assets/file")
@@ -883,22 +903,18 @@ async def upload_asset(kind: str, name: str, request: Request) -> dict:
     except ValueError as exc:
         raise HTTPException(status_code=400, detail="path tidak valid") from exc
     target.write_bytes(body)
-    return {
-        "ok": True,
-        "value": f"{ASSET_DIR.name}/{target.name}",
-        "name": target.name,
-        "size_mb": round(len(body) / (1024 * 1024), 2),
-    }
+    value = f"{ASSET_DIR.name}/{target.name}"
+    size_mb = round(len(body) / (1024 * 1024), 2)
+    asset_store.add(kind, target.name, value, size_mb if kind == "outro" else None)
+    return {"ok": True, "value": value, "name": target.name, "size_mb": size_mb}
 
 
 @app.delete("/api/assets")
 def delete_asset(path: str) -> dict:
-    """Hapus satu aset di dalam folder assets/."""
-    target = _asset_target(path)
-    if not target.is_file():
-        raise HTTPException(status_code=404, detail="aset tidak ada")
-    target.unlink()
-    return {"ok": True, "removed": path}
+    """Singkirkan aset dari galeri; file di disk tetap utuh."""
+    if not asset_store.hide(path):
+        raise HTTPException(status_code=404, detail="aset tidak ada di daftar")
+    return {"ok": True, "hidden": path}
 
 
 @app.post("/api/jobs")

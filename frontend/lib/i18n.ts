@@ -119,7 +119,8 @@ export type Dict = {
   watermarkHint: string;
   addAsset: string;
   removeAssetAria: (name: string) => string;
-  confirmRemoveAsset: (name: string) => string;
+  confirmHideAsset: (name: string) => string;
+  restoreHidden: (count: number) => string;
   watermarkAlt: (name: string) => string;
   noImages: string;
   watermarkPosition: string;
@@ -317,9 +318,10 @@ const en: Dict = {
   watermarkImage: "Watermark (image)",
   watermarkHint: "click to select, + to add a file, × to remove; empty means none",
   addAsset: "Add",
-  removeAssetAria: (name) => `Remove ${name}`,
-  confirmRemoveAsset: (name) =>
-    `Delete ${name} from assets/? This cannot be undone.`,
+  removeAssetAria: (name) => `Hide ${name}`,
+  confirmHideAsset: (name) =>
+    `Hide ${name} from the gallery? The file stays in assets/.`,
+  restoreHidden: (count) => `Restore ${count} hidden`,
   watermarkAlt: (name) => `Watermark ${name}`,
   noImages: "No image files in assets/ yet.",
   watermarkPosition: "Watermark position",
@@ -518,9 +520,10 @@ const id: Dict = {
   watermarkImage: "Watermark (gambar)",
   watermarkHint: "klik untuk memilih, + untuk menambah file, × untuk menghapus",
   addAsset: "Tambah",
-  removeAssetAria: (name) => `Hapus ${name}`,
-  confirmRemoveAsset: (name) =>
-    `Hapus ${name} dari assets/? Tindakan ini tidak bisa dibatalkan.`,
+  removeAssetAria: (name) => `Sembunyikan ${name}`,
+  confirmHideAsset: (name) =>
+    `Sembunyikan ${name} dari galeri? File tetap ada di assets/.`,
+  restoreHidden: (count) => `Kembalikan ${count} aset`,
   watermarkAlt: (name) => `Watermark ${name}`,
   noImages: "Belum ada berkas gambar di assets/.",
   watermarkPosition: "Posisi watermark",
